@@ -8,10 +8,10 @@
 
 Plugin URI:         https://eacdoojigger.earthasylum.com/eacobjectcache/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Stable tag:         2.1.2  
-Last Updated:       25-Oct-2025  
+Stable tag:         2.1.3  
+Last Updated:       15-Jun-2026  
 Requires at least:  5.8  
-Tested up to:       6.8  
+Tested up to:       7.0  
 Requires PHP:       8.1  
 Contributors:       [kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
@@ -764,7 +764,7 @@ In detached mode, the plugin will attempt to copy the *object-cache.php* file to
 
 ### Copyright
 
-#### Copyright © 2025, EarthAsylum Consulting, distributed under the terms of the GNU GPL.
+#### Copyright © 2026, EarthAsylum Consulting, distributed under the terms of the GNU GPL.
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.  
 

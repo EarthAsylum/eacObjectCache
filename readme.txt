@@ -1,10 +1,10 @@
 === {eac}ObjectCache - a persistent object cache using SQLite & APCu to cache WordPress objects. ===
 Plugin URI:         https://eacdoojigger.earthasylum.com/eacobjectcache/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         2.1.2
-Last Updated:       25-Oct-2025
+Stable tag:         2.1.3
+Last Updated:       15-Jun-2026
 Requires at least:  5.8
-Tested up to:       6.8
+Tested up to:       7.0
 Requires PHP:       8.1
 Contributors:       kevinburkholder
 Donate link:        https://github.com/sponsors/EarthAsylum
@@ -755,7 +755,7 @@ In detached mode, the plugin will attempt to copy the *object-cache.php* file to
 
 == Copyright ==
 
-= Copyright © 2025, EarthAsylum Consulting, distributed under the terms of the GNU GPL. =
+= Copyright © 2026, EarthAsylum Consulting, distributed under the terms of the GNU GPL. =
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
@@ -765,6 +765,13 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 2.1.3 – June 15, 2026 =
+
++   Compatible with WordPress 7.0.
++	Check for empty key in 'multiple' methods.
++	Debug potential prepare/select error when Query Monitor is installed but deactivated.
+	+	Please remove the db.php drop-in from wp-content when deactivating Query Monitor.
 
 = Version 2.1.2 – October 25, 2025 =
 

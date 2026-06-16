@@ -4,9 +4,9 @@
  *
  * Plugin Name:			{eac}ObjectCache
  * Description:			{eac}Doojigger Object Cache - SQLite and APCu powered WP_Object_Cache Drop-in
- * Version:				2.1.2
+ * Version:				2.1.3
  * Requires at least:	5.8
- * Tested up to:		6.8
+ * Tested up to:		7.0
  * Requires PHP:		7.4
  * Plugin URI:			https://eacdoojigger.earthasylum.com/eacobjectcache/
  * Author:				EarthAsylum Consulting
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define('EAC_OBJECT_CACHE_VERSION','2.1.2');
+define('EAC_OBJECT_CACHE_VERSION','2.1.3');
 
 /**
  * Derived from WordPress core WP_Object_Cache (wp-includes/class-wp-object-cache.php)
@@ -1239,7 +1239,9 @@ class WP_Object_Cache
 		$this->set_delayed_writes( true );
 
 		foreach ( $data as $key => $value ) {
-			$values[ $key ] = $this->add( $key, $value, $group, $expire );
+			if ($key != '') {
+				$values[ $key ] = $this->add( $key, $value, $group, $expire );
+			}
 		}
 
 		$this->set_delayed_writes();
@@ -1285,7 +1287,9 @@ class WP_Object_Cache
 		$this->set_delayed_writes( true );
 
 		foreach ( $data as $key => $value ) {
-			$values[ $key ] = $this->replace( $key, $value, $group, $expire );
+			if ($key != '') {
+				$values[ $key ] = $this->replace( $key, $value, $group, $expire );
+			}
 		}
 
 		$this->set_delayed_writes();
@@ -1373,13 +1377,16 @@ class WP_Object_Cache
 	 */
 	public function set_multiple( array $data, $group = '', $expire = 0 )
 	{
+	//	do_action( "eacDoojigger_log_debug",$data,__METHOD__.' '.$group );
 		$values = array();
 
 		// write all in one transaction
 		$this->set_delayed_writes( true );
 
 		foreach ( $data as $key => $value ) {
-			$values[ $key ] = $this->set( $key, $value, $group, $expire );
+			if ($key != '') {
+				$values[ $key ] = $this->set( $key, $value, $group, $expire );
+			}
 		}
 
 		$this->set_delayed_writes();
