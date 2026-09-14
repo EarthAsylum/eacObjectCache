@@ -1,8 +1,8 @@
 === {eac}ObjectCache - a persistent object cache using SQLite & APCu to cache WordPress objects. ===
 Plugin URI:         https://eacdoojigger.earthasylum.com/eacobjectcache/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         2.1.3
-Last Updated:       15-Jun-2026
+Stable tag:         2.1.4
+Last Updated:       12-Sep-2026
 Requires at least:  5.8
 Tested up to:       7.1
 Requires PHP:       8.1
@@ -765,6 +765,16 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 2.1.4 – September 12, 2026 =
+
++	Compatible with WordPress 7.1.
++	Fix: Flush runtime cache on `switch_to_blog`, when using APCu but not SQLite L2 caching, could cause loss of data when processing across network sites.
+	+	Switching blogs no longer flushes unless using SQLite L2.
+	+	SQLite L2 cache is updated before flushing memory cache.
++	Aesthetic/Nonstructural changes...
+	+	WP plugins page links.
+	+	Plugin DocBlocks, readme headers, etc.
 
 = Version 2.1.3 – June 15, 2026 =
 

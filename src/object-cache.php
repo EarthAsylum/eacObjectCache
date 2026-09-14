@@ -4,9 +4,9 @@
  *
  * Plugin Name:			{eac}ObjectCache
  * Description:			{eac}Doojigger Object Cache - SQLite and APCu powered WP_Object_Cache Drop-in
- * Version:				2.1.3
+ * Version:				2.1.4
  * Requires at least:	5.8
- * Tested up to:		7.0
+ * Tested up to:		7.1
  * Requires PHP:		7.4
  * Plugin URI:			https://eacdoojigger.earthasylum.com/eacobjectcache/
  * Author:				EarthAsylum Consulting
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define('EAC_OBJECT_CACHE_VERSION','2.1.3');
+define('EAC_OBJECT_CACHE_VERSION','2.1.4');
 
 /**
  * Derived from WordPress core WP_Object_Cache (wp-includes/class-wp-object-cache.php)
@@ -1890,7 +1890,7 @@ class WP_Object_Cache
 		if (! $force && ! $this->is_flush_enabled('runtime')) return false;
 
 		if ($force) { // internal, writes misses & cache
-			if (! empty($this->L2_cache)) $this->write_cache();
+			$this->write_cache();
 		} else if ($this->use_apcu) {
 			// clear APCu cache of current keys
 			$apcuKeys = [];
@@ -2181,7 +2181,7 @@ class WP_Object_Cache
 	public function switch_to_blog( $blog_id )
 	{
 		if ($this->is_multisite) {
-			$this->flush_runtime(true);
+			if ($this->use_db) $this->flush_runtime(true);
 			$this->addRuntimeStats("blog switches",1);
 		}
 		$this->blog_id = (int)$blog_id;
