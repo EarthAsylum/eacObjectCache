@@ -9,7 +9,7 @@ if (! class_exists(__NAMESPACE__.'\object_cache_admin', false) )
 	 * @category	WordPress Plugin
 	 * @package		{eac}Doojigger Utilities\{eac}Doojigger Object Cache
 	 * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
-	 * @copyright	Copyright (c) 2025 EarthAsylum Consulting <www.EarthAsylum.com>
+	 * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.EarthAsylum.com>
 	 * @link		https://eacDoojigger.earthasylum.com/
 	 */
 
@@ -18,7 +18,7 @@ if (! class_exists(__NAMESPACE__.'\object_cache_admin', false) )
 		/**
 		 * @var string extension version
 		 */
-		const VERSION	= '25.1014.1';
+		const VERSION	= '26.1026.1';
 
 		/**
 		 * @var string to set default tab name
@@ -32,6 +32,11 @@ if (! class_exists(__NAMESPACE__.'\object_cache_admin', false) )
 		 * 		array 		override options for the 'Enabled' option (label,help,title,info, etc.)
 		 */
 		const ENABLE_OPTION	= false;
+
+		/**
+		 * @var object of WP_Config
+		 */
+		private $wpConfig;
 
 
 		/**

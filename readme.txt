@@ -1,8 +1,8 @@
 === {eac}ObjectCache - a persistent object cache using SQLite & APCu to cache WordPress objects. ===
 Plugin URI:         https://eacdoojigger.earthasylum.com/eacobjectcache/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         2.1.4
-Last Updated:       12-Sep-2026
+Stable tag:         2.1.5
+Last Updated:       26-Oct-2026
 Requires at least:  5.8
 Tested up to:       7.1
 Requires PHP:       8.1
@@ -765,6 +765,10 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 2.1.5 – October 26, 2026 =
+
++	Fixed `Creation of dynamic property` error.
 
 = Version 2.1.4 – September 12, 2026 =
 
