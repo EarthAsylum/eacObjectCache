@@ -1,8 +1,8 @@
 === {eac}ObjectCache - a persistent object cache using SQLite & APCu to cache WordPress objects. ===
 Plugin URI:         https://eacdoojigger.earthasylum.com/eacobjectcache/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         2.1.5
-Last Updated:       26-Oct-2026
+Stable tag:         2.1.6
+Last Updated:       30-Oct-2026
 Requires at least:  5.8
 Tested up to:       7.1
 Requires PHP:       8.1
@@ -765,6 +765,10 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 2.1.6 – October 30, 2026 =
+
++	Fixed `Implicitly marking parameter as nullable` (?string).
 
 = Version 2.1.5 – October 26, 2026 =
 

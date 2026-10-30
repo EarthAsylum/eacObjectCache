@@ -4,7 +4,7 @@
  *
  * Plugin Name:			{eac}ObjectCache
  * Description:			{eac}Doojigger Object Cache - SQLite and APCu powered WP_Object_Cache Drop-in
- * Version:				2.1.4
+ * Version:				2.1.6
  * Requires at least:	5.8
  * Tested up to:		7.1
  * Requires PHP:		7.4
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define('EAC_OBJECT_CACHE_VERSION','2.1.4');
+define('EAC_OBJECT_CACHE_VERSION','2.1.6');
 
 /**
  * Derived from WordPress core WP_Object_Cache (wp-includes/class-wp-object-cache.php)
@@ -2563,7 +2563,7 @@ class WP_Object_Cache
 	 * @param int|bool $n the count to add (+1)
 	 * @param string $groupId also update the group counter
 	 */
-	private function addRuntimeStats(string $countId, $n, string $groupId=null)
+	private function addRuntimeStats(string $countId, $n, $groupId=null)
 	{
 		if ((int)$n)
 		{
