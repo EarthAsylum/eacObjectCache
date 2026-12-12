@@ -1,6 +1,8 @@
 <?php
 namespace EarthAsylumConsulting\Extensions;
 
+defined( 'ABSPATH' ) || exit;
+
 if (! class_exists(__NAMESPACE__.'\object_cache_extension', false) )
 {
 	/**
@@ -18,7 +20,7 @@ if (! class_exists(__NAMESPACE__.'\object_cache_extension', false) )
 		/**
 		 * @var string extension version
 		 */
-		const VERSION	= '25.1014.1';
+		const VERSION	= '26.1211.1';
 
 		/**
 		 * @var string to set default tab name

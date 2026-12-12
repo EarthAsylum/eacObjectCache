@@ -10,9 +10,9 @@ namespace EarthAsylumConsulting;
  * @category	WordPress Plugin
  * @package		{eac}ObjectCache\{eac}Doojigger Extensions
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
- * @copyright	Copyright (c) 2025 EarthAsylum Consulting <www.earthasylum.com>
+ * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
  *
- * @version 25.0929.1
+ * @version 26.1211.1
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -39,7 +39,7 @@ register_deactivation_hook( $plugin, function()
 		}
 		$result = (is_a($wp_filesystem,'WP_Filesystem_Base'))
 			? $wp_filesystem->delete(WP_CONTENT_DIR.'/object-cache.php')
-			: unlink(WP_CONTENT_DIR.'/object-cache.php');
+			: wp_delete_file(WP_CONTENT_DIR.'/object-cache.php');
 	}
 );
 

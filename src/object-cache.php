@@ -4,9 +4,9 @@
  *
  * Plugin Name:			{eac}ObjectCache
  * Description:			{eac}Doojigger Object Cache - SQLite and APCu powered WP_Object_Cache Drop-in
- * Version:				2.1.6
- * Requires at least:	5.8
- * Tested up to:		7.1
+ * Version:				2.1.7
+ * Requires at least:	5.9
+ * Tested up to:		7.2
  * Requires PHP:		7.4
  * Plugin URI:			https://eacdoojigger.earthasylum.com/eacobjectcache/
  * Author:				EarthAsylum Consulting
@@ -15,7 +15,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define('EAC_OBJECT_CACHE_VERSION','2.1.6');
+define('EAC_OBJECT_CACHE_VERSION','2.1.7');
+
+// phpcs:disable WordPress.DB.RestrictedClasses.mysql__PDO
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
 /**
  * Derived from WordPress core WP_Object_Cache (wp-includes/class-wp-object-cache.php)
@@ -952,10 +955,18 @@ class WP_Object_Cache
 	 */
 	private function parse_key( string $key )
 	{
-		static $parse_key 	= "/^(?<prefix>.*)\|(?<group>.*)\|(?<blog>\d{5})\|(?<key>.*)$/";
+	//	static $parse_key 	= "/^(?<prefix>.*)\|(?<group>.*)\|(?<blog>\d{5})\|(?<key>.*)$/";
+	//	if (preg_match($parse_key,$key,$parts)) {
+	//		$parts 				= array_filter($parts,'is_string',ARRAY_FILTER_USE_KEY);
 
-		if (preg_match($parse_key,$key,$parts)) {
-			$parts 				= array_filter($parts,'is_string',ARRAY_FILTER_USE_KEY);
+		$parts = explode('|', $key);
+		if (count($parts) === 4 && strlen($parts[2]) === 5 && ctype_digit($parts[2])) {
+			$parts = [
+				'prefix' => $parts[0],
+				'group'  => $parts[1],
+				'blog'   => $parts[2],
+				'key'    => $parts[3],
+			];
 			$parts['blogkey']	= $parts['blog'].'|'.$parts['key'];
 			return $parts;
 		} else {
@@ -2271,7 +2282,7 @@ class WP_Object_Cache
 			}
 			else if (isset($_SERVER["REQUEST_URI"]))
 			{
-				$ext = explode('?',$_SERVER['REQUEST_URI']);
+				$ext = explode('?',wp_unslash($_SERVER['REQUEST_URI']));
 				$ext = pathinfo(trim($ext[0],'/'),PATHINFO_EXTENSION);
 				if (!empty($ext) && $ext != 'php') $is_actionable = false;
 			}
@@ -2451,7 +2462,7 @@ class WP_Object_Cache
 			$cacheName = $this->cache_dir . $this->cache_file;
 			foreach ( [ '', '-journal', '-shm', '-wal' ] as $ext ) {
 				if (is_file($cacheName.$ext)) {
-					unlink($cacheName.$ext);
+					wp_delete_file($cacheName.$ext);
 				}
 			}
 			$this->error_log(__CLASS__,"SQLite cache deleted");
@@ -2544,6 +2555,8 @@ class WP_Object_Cache
 
 		if ($this->log_errors || $class == 'error') {
 			$level = "E_USER_".strtoupper($class);
+			// phpcs:ignore PluginCheck.CodeAnalysis.PHPErrorReporting.DirectErrorReportingCall
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.prevent_path_disclosure_error_reporting
 			if (defined($level) && (constant($level) & error_reporting())) {
 				\error_log($source.' '.$class.': '.$message);
 			}
@@ -2635,19 +2648,19 @@ class WP_Object_Cache
 
 		if (defined('EACDOOJIGGER_VERSION'))
 		{
-			$log = 'cache hits: ' . number_format( $this->stats_runtime['cache hits'], 0).', ' .
-					'(L1: ' 		. number_format( $this->stats_runtime['L1 cache hits'], 0).', ';
+			$log = 'cache hits: ' 	. number_format( $this->stats_runtime['cache hits'], 0) .
+					' (L1: ' 		. number_format( $this->stats_runtime['L1 cache hits'], 0);
 			if ($this->use_apcu) {
 				$log .=
-					'APCu: ' 		. number_format( $this->stats_runtime['L2 APCu hits'], 0).', ';
+					', APCu: ' 		. number_format( $this->stats_runtime['L2 APCu hits'], 0);
 			}
 			if ($this->use_db) {
 				$log .=
-					'L2: ' 		. number_format( $this->stats_runtime['L2 SQL hits'], 0);
+					', L2: ' 		. number_format( $this->stats_runtime['L2 SQL hits'], 0);
 			}
-			$log = ltrim($log,', ').'), '.
-					 'misses: ' 	. number_format( $this->stats_runtime['cache misses'], 0).'}, ' .
-					 'ratio: ' 		. $stats['cache hits'][1];
+			$log .= ')'.
+					', misses: ' 	. number_format( $this->stats_runtime['cache misses'], 0) .
+					', ratio: ' 	. $stats['cache hits'][1];
 			do_action("eacDoojigger_log_notice",$log,__CLASS__);
 		}
 	}
@@ -2860,7 +2873,7 @@ class WP_Object_Cache
 		//					: 'memory-only');
 
 		if (isset($_SERVER['REQUEST_URI'])) {
-			$stats['id']['sample_uri']	= 'sample uri: '.sanitize_url( $_SERVER['REQUEST_URI'] );
+			$stats['id']['sample_uri']	= 'sample uri: '.sanitize_url( wp_unslash($_SERVER['REQUEST_URI']) );
 		}
 		$stats['id']['sample_time']		= 'sample time: '.wp_date('c');
 
@@ -3402,7 +3415,7 @@ class WP_Object_Cache
 
 
 /*
- * global wp functions (wp-include/cache.php)
+ * global wp functions (wp-includes/cache.php)
  * WP_PLUGIN_DIR not yet set
  */
 require __DIR__.'/plugins/eacobjectcache/src/wp-cache.php';

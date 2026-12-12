@@ -1,6 +1,8 @@
 <?php
 namespace EarthAsylumConsulting;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * {eac}ObjectCache - a light-weight and efficient persistent object cache using APCu & SQLite to cache WordPress objects.
  *
@@ -15,10 +17,9 @@ namespace EarthAsylumConsulting;
  * @wordpress-plugin
  * Plugin Name:			{eac}ObjectCache
  * Description:			{eac}ObjectCache - a light-weight and efficient persistent object cache using APCu & SQLite to cache WordPress objects.
- * Version:				2.1.6
- * Requires at least:	5.8
- * Tested up to:		7.1
- * Requires PHP:		8.1
+ * Version:				2.1.7
+ * Requires at least:	5.9
+ * Requires PHP:		8.2
  * Plugin URI:			https://eacdoojigger.earthasylum.com/eacobjectcache/
  * Author:				EarthAsylum Consulting
  * Author URI:			http://www.earthasylum.com

@@ -11,9 +11,11 @@
  * @author Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @link https://eacdoojigger.earthasylum.com/eacobjectcache/
  *
- * @version 25.0916.1
+ * @version 26.1211.1
  *
  */
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 
 defined( 'ABSPATH' ) || exit;
 defined( 'EAC_OBJECT_CACHE_VERSION' ) || exit;

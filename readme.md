@@ -1,4 +1,4 @@
-## {eac}ObjectCache - a persistent object cache using SQLite & APCu to cache WordPress objects.
+## {eac}ObjectCache - a persistent object cache using SQLite & APCu.
 [![EarthAsylum Consulting](https://img.shields.io/badge/EarthAsylum-Consulting-0?&labelColor=6e9882&color=707070)](https://earthasylum.com/)
 [![WordPress](https://img.shields.io/badge/WordPress-Plugins-grey?logo=wordpress&labelColor=blue)](https://wordpress.org/plugins/search/EarthAsylum/)
 [![eacDoojigger](https://img.shields.io/badge/Requires-%7Beac%7DDoojigger-da821d)](https://eacDoojigger.earthasylum.com/)
@@ -8,22 +8,22 @@
 
 Plugin URI:         https://eacdoojigger.earthasylum.com/eacobjectcache/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Stable tag:         2.1.6  
-Last Updated:       30-Oct-2026  
-Requires at least:  5.8  
-Tested up to:       7.1  
-Requires PHP:       8.1  
+Stable tag:         2.1.7  
+Last Updated:       11-Dec-2026  
+Requires at least:  5.9  
+Tested up to:       7.2  
+Requires PHP:       8.2  
 Contributors:       [kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 License:            GPLv3 or later  
 License URI:        https://www.gnu.org/licenses/gpl.html  
-Tags:               object cache, wp cache, APCu, sqlite, persistent object cache, performance, {eac}Doojigger,  
+Tags:               wp cache, APCu, sqlite, persistent object cache, {eac}Doojigger,  
 WordPress URI:      https://wordpress.org/plugins/eacobjectcache  
 GitHub URI:         https://github.com/EarthAsylum/eacObjectCache  
 
 </details>
 
-> {eac}ObjectCache is a persistent object cache using APCu & SQLite to cache WordPress objects; A drop-in replacement to the WP Object Cache used by WordPress.
+> {eac}ObjectCache is a persistent object cache using APCu & SQLite to cache WordPress objects; A drop-in replacement to the WP Object Cache.
 
 ### Description
 

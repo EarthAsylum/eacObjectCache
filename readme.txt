@@ -1,20 +1,20 @@
-=== {eac}ObjectCache - a persistent object cache using SQLite & APCu to cache WordPress objects. ===
+=== {eac}ObjectCache - a persistent object cache using SQLite & APCu. ===
 Plugin URI:         https://eacdoojigger.earthasylum.com/eacobjectcache/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         2.1.6
-Last Updated:       30-Oct-2026
-Requires at least:  5.8
-Tested up to:       7.1
-Requires PHP:       8.1
+Stable tag:         2.1.7
+Last Updated:       11-Dec-2026
+Requires at least:  5.9
+Tested up to:       7.2
+Requires PHP:       8.2
 Contributors:       kevinburkholder
 Donate link:        https://github.com/sponsors/EarthAsylum
 License:            GPLv3 or later
 License URI:        https://www.gnu.org/licenses/gpl.html
-Tags:               object cache, wp cache, APCu, sqlite, persistent object cache, performance, {eac}Doojigger,
+Tags:               wp cache, APCu, sqlite, persistent object cache, {eac}Doojigger,
 WordPress URI:      https://wordpress.org/plugins/eacobjectcache
 GitHub URI:         https://github.com/EarthAsylum/eacObjectCache
 
-{eac}ObjectCache is a persistent object cache using APCu & SQLite to cache WordPress objects; A drop-in replacement to the WP Object Cache used by WordPress.
+{eac}ObjectCache is a persistent object cache using APCu & SQLite to cache WordPress objects; A drop-in replacement to the WP Object Cache.
 
 == Description ==
 
@@ -765,6 +765,14 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 2.1.7 – December 11, 2026 =
+
++	Compatible with WordPress 7.2.
++	Updated WordPress Requires at least to 5.9.
++	Replaced use of `preg_match()` for faster key parsing.
++	Fixed log_notice formatting.
++	Addressed concerns generated from WordPress Plugin Checker.
 
 = Version 2.1.6 – October 30, 2026 =
 
